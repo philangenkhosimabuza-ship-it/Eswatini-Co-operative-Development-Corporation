@@ -1,0 +1,1210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eswatini Co-operative Development Corporation | Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-gold: #DAA520;
+            --primary-gold-dark: #B8860B;
+            --primary-gold-light: #F0E68C;
+            --primary-gold-lighter: #FFF8DC;
+            --accent-yellow: #FFD700;
+            --success: #10B981;
+            --danger: #EF4444;
+            --warning: #F59E0B;
+            --info: #3B82F6;
+            --white: #FFFFFF;
+            --gray-50: #F9FAFB;
+            --gray-100: #F3F4F6;
+            --gray-200: #E5E7EB;
+            --gray-300: #D1D5DB;
+            --gray-500: #6B7280;
+            --gray-700: #374151;
+            --gray-800: #1F2937;
+            --gray-900: #111827;
+            
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #FFE4B5 0%, #F0E68C 50%, #FFD700 100%);
+            color: var(--gray-800);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            min-height: 100vh;
+            padding: 2rem 1rem;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+            animation: fadeInDown 0.5s ease;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary-gold), var(--primary-gold-dark));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+            letter-spacing: -1px;
+        }
+
+        .header p {
+            font-size: 1.25rem;
+            color: var(--primary-gold-dark);
+            font-weight: 600;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--success);
+            color: var(--white);
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-top: 1rem;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .stats-section {
+            margin-bottom: 3rem;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--gray-900);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            letter-spacing: -0.5px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--gray-100);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary-gold), var(--primary-gold-dark));
+        }
+
+        .stat-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary-gold);
+        }
+
+        .stat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+
+        .stat-header h3 {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--gray-500);
+            font-weight: 600;
+        }
+
+        .stat-icon {
+            font-size: 1.75rem;
+            opacity: 0.6;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary-gold), var(--primary-gold-dark));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1;
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: 12px;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--gray-100);
+            margin-bottom: 2rem;
+            transition: all 0.3s ease;
+            animation: fadeInUp 0.5s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card:hover {
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary-gold-light);
+        }
+
+        .card-header {
+            padding: 2rem;
+            border-bottom: 2px solid var(--gray-100);
+            background: linear-gradient(135deg, var(--primary-gold-lighter), var(--gray-50));
+        }
+
+        .card-header h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--gray-900);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .card-body {
+            padding: 2rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            color: var(--gray-700);
+            margin-bottom: 0.6rem;
+            font-size: 0.95rem;
+        }
+
+        .form-group label .required {
+            color: var(--danger);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            padding: 0.85rem 1rem;
+            border: 2px solid var(--gray-200);
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-family: inherit;
+            transition: all 0.3s ease;
+            background: var(--gray-50);
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: var(--gray-400);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-gold);
+            background: var(--white);
+            box-shadow: 0 0 0 3px rgba(218, 165, 32, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .btn {
+            padding: 0.9rem 1.75rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-gold), var(--primary-gold-dark));
+            color: var(--white);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-secondary {
+            background: var(--gray-200);
+            color: var(--gray-800);
+        }
+
+        .btn-secondary:hover {
+            background: var(--gray-300);
+            transform: translateY(-3px);
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: var(--white);
+        }
+
+        .btn-danger:hover {
+            background: #DC2626;
+            transform: translateY(-3px);
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: var(--white);
+        }
+
+        .btn-success:hover {
+            background: #059669;
+            transform: translateY(-3px);
+        }
+
+        .btn-info {
+            background: var(--info);
+            color: var(--white);
+        }
+
+        .btn-info:hover {
+            background: #2563EB;
+            transform: translateY(-3px);
+        }
+
+        .btn-small {
+            padding: 0.6rem 1rem;
+            font-size: 0.85rem;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+            margin-top: 1.5rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.95rem;
+        }
+
+        thead {
+            background: linear-gradient(135deg, var(--primary-gold-light), var(--accent-yellow));
+            border-bottom: 2px solid var(--primary-gold);
+        }
+
+        th {
+            padding: 1.25rem;
+            text-align: left;
+            font-weight: 700;
+            color: var(--gray-800);
+            letter-spacing: 0.5px;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+        }
+
+        td {
+            padding: 1rem 1.25rem;
+            border-bottom: 1px solid var(--gray-200);
+            color: var(--gray-700);
+        }
+
+        tbody tr {
+            transition: all 0.3s ease;
+        }
+
+        tbody tr:hover {
+            background: var(--gray-50);
+        }
+
+        tbody tr:nth-child(even) {
+            background: var(--gray-50);
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .table-empty {
+            text-align: center;
+            padding: 3rem 1.5rem;
+            color: var(--gray-400);
+        }
+
+        .badge-gold {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            background: var(--primary-gold-lighter);
+            color: var(--primary-gold-dark);
+            border: 1px solid var(--primary-gold);
+        }
+
+        .badge-info {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            background: #DBEAFE;
+            color: var(--info);
+            border: 1px solid var(--info);
+        }
+
+        .grade {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: var(--white);
+        }
+
+        .grade-a {
+            background: linear-gradient(135deg, var(--success), #059669);
+        }
+
+        .grade-b {
+            background: linear-gradient(135deg, var(--info), #2563EB);
+        }
+
+        .grade-c {
+            background: linear-gradient(135deg, var(--warning), #D97706);
+        }
+
+        .grade-d {
+            background: linear-gradient(135deg, var(--danger), #DC2626);
+        }
+
+        .grade-f {
+            background: linear-gradient(135deg, #6B7280, #4B5563);
+        }
+
+        .message {
+            padding: 1.25rem 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            display: none;
+            animation: slideDown 0.3s ease;
+            border-left: 4px solid;
+            position: fixed;
+            top: 2rem;
+            right: 2rem;
+            max-width: 400px;
+            z-index: 1000;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .message.show {
+            display: block;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateX(400px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .message.success {
+            background: #D1FAE5;
+            color: var(--success);
+            border-left-color: var(--success);
+        }
+
+        .message.error {
+            background: #FEE2E2;
+            color: var(--danger);
+            border-left-color: var(--danger);
+        }
+
+        .message.info {
+            background: #DBEAFE;
+            color: var(--info);
+            border-left-color: var(--info);
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .loading.show {
+            display: block;
+        }
+
+        .spinner {
+            border: 4px solid var(--gray-200);
+            border-top: 4px solid var(--primary-gold);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .divider {
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary-gold), transparent);
+            margin: 3rem 0;
+            border-radius: 2px;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 1rem;
+            }
+
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+            }
+
+            .btn-group {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            table {
+                font-size: 0.8rem;
+            }
+
+            th, td {
+                padding: 0.75rem;
+            }
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+
+            .btn-group,
+            .btn {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="message" class="message"></div>
+
+    <div class="header">
+        <h1>ECODEC</h1>
+        <p>Eswatini Co-operative Development Corporation</p>
+        
+    </div>
+
+    <div class="container">
+        <!-- STATISTICS SECTION -->
+        <div class="stats-section">
+            <h2 class="section-title">📊 Dashboard Overview</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <h3>Total Students</h3>
+                        <span class="stat-icon">👥</span>
+                    </div>
+                    <p class="stat-number" id="totalStudents">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <h3>Total Modules</h3>
+                        <span class="stat-icon">📖</span>
+                    </div>
+                    <p class="stat-number" id="totalModules">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <h3>Marks Entered</h3>
+                        <span class="stat-icon">✍️</span>
+                    </div>
+                    <p class="stat-number" id="totalMarks">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <h3>Average Score</h3>
+                        <span class="stat-icon">📈</span>
+                    </div>
+                    <p class="stat-number" id="averageMarks">0%</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- STUDENTS SECTION -->
+        <div class="card">
+            <div class="card-header">
+                <h2>👥 Students Management</h2>
+            </div>
+            <div class="card-body">
+                <form id="studentForm" onsubmit="handleAddStudent(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="firstName">First Name <span class="required">*</span></label>
+                            <input type="text" id="firstName" required placeholder="Enter first name">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="lastName">Last Name <span class="required">*</span></label>
+                            <input type="text" id="lastName" required placeholder="Enter last name">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="studentEmail">Email <span class="required">*</span></label>
+                            <input type="email" id="studentEmail" required placeholder="Enter email">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="studentClass">Class <span class="required">*</span></label>
+                            <input type="text" id="studentClass" required placeholder="e.g., BAF 607">
+                        </div>
+                    </div>
+
+                    <div class="btn-group">
+                        <button type="submit" class="btn btn-primary">➕ Add Student</button>
+                        <button type="reset" class="btn btn-secondary">🔄 Clear Form</button>
+                    </div>
+                </form>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Class</th>
+                                <th>Marks Count</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="studentsTableBody">
+                            <tr><td colspan="5" class="table-empty">Loading students...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- MODULES SECTION -->
+        <div class="card">
+            <div class="card-header">
+                <h2>📖 Modules Management</h2>
+            </div>
+            <div class="card-body">
+                <form id="moduleForm" onsubmit="handleAddModule(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="moduleName">Module Name <span class="required">*</span></label>
+                            <input type="text" id="moduleName" required placeholder="e.g., Nature & Distinguishing features of SACCOS">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="moduleCode">Module Code <span class="required">*</span></label>
+                            <input type="text" id="moduleCode" required placeholder="e.g., BAF 607">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="moduleDescription">Description</label>
+                        <textarea id="moduleDescription" placeholder="Module description..."></textarea>
+                    </div>
+
+                    <div class="btn-group">
+                        <button type="submit" class="btn btn-primary">➕ Add Module</button>
+                        <button type="reset" class="btn btn-secondary">🔄 Clear Form</button>
+                    </div>
+                </form>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Module Name</th>
+                                <th>Code</th>
+                                <th>Description</th>
+                                <th>Marks Assigned</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="modulesTableBody">
+                            <tr><td colspan="5" class="table-empty">Loading modules...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- MARKS ENTRY SECTION -->
+        <div class="card">
+            <div class="card-header">
+                <h2>📝 Enter Student Marks</h2>
+            </div>
+            <div class="card-body">
+                <form id="marksForm" onsubmit="handleAddMarks(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="studentSelect">Student <span class="required">*</span></label>
+                            <select id="studentSelect" required>
+                                <option value="">Loading students...</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="moduleSelect">Module <span class="required">*</span></label>
+                            <select id="moduleSelect" required>
+                                <option value="">Loading modules...</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="marksInput">Marks (0-100) <span class="required">*</span></label>
+                            <input type="number" id="marksInput" min="0" max="100" required placeholder="Enter marks">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="semesterSelect">Semester <span class="required">*</span></label>
+                            <select id="semesterSelect" required>
+                                <option value="">Choose semester...</option>
+                                <option value="1">Semester 1</option>
+                                <option value="2">Semester 2</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="remarksInput">Remarks (Optional)</label>
+                        <textarea id="remarksInput" placeholder="Add any remarks about this mark..."></textarea>
+                    </div>
+
+                    <div class="btn-group">
+                        <button type="submit" class="btn btn-primary">💾 Save Marks</button>
+                        <button type="reset" class="btn btn-secondary">🔄 Clear Form</button>
+                    </div>
+                </form>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Student</th>
+                                <th>Module</th>
+                                <th>Marks</th>
+                                <th>Grade</th>
+                                <th>Semester</th>
+                                <th>Remarks</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="marksTableBody">
+                            <tr><td colspan="7" class="table-empty">Loading marks...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<!--<script src="js/auth.js"></script>-->
+    <script>
+
+
+
+        
+/*
+    // ==================== CHECK AUTHENTICATION ====================
+    window.addEventListener('load', async () => {
+        const isAuthenticated = await Auth.checkSession();
+        
+        if (!isAuthenticated) {
+            // Redirect to login if not authenticated
+            window.location.href = 'index.html';
+            return;
+        }
+
+        // Display user info
+        const user = Auth.getCurrentUser();
+        console.log('Welcome:', user.full_name);
+
+        // Add logout button
+        addLogoutButton(user);
+    });
+
+    function addLogoutButton(user) {
+        const header = document.querySelector('.header');
+        const logoutDiv = document.createElement('div');
+        logoutDiv.style.cssText = 'display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;';
+        logoutDiv.innerHTML = `
+            <div style="flex: 1;"></div>
+            <div style="text-align: center; flex: 1;">
+                <h1 style="margin: 0;">ECODEC</h1>
+                <p style="margin: 0.25rem 0;">Eswatini Co-operative Development Corporation</p>
+            </div>
+            <div style="flex: 1; text-align: right;">
+                <div style="background: var(--primary-gold-lighter); padding: 0.75rem; border-radius: 8px; display: inline-block;">
+                    <p style="margin: 0; color: var(--gray-700); font-size: 0.85rem;">Logged in as:</p>
+                    <strong style="color: var(--primary-gold-dark);">${user.full_name}</strong>
+                    <p style="margin: 0.5rem 0 0; font-size: 0.8rem;"><span class="badge" style="background: var(--primary-gold);">${user.role}</span></p>
+                    <button onclick="logoutUser()" class="btn btn-danger" style="margin-top: 0.5rem; padding: 0.5rem 1rem; font-size: 0.85rem;">Logout</button>
+                </div>
+            </div>
+        `;
+        header.parentNode.insertBefore(logoutDiv, header);
+    }
+
+    function logoutUser() {
+        if (confirm('Are you sure you want to logout?')) {
+            Auth.logout();
+        }
+    }
+
+*/
+
+
+
+        const API_BASE = 'api/';
+
+        // ==================== MESSAGE SYSTEM ====================
+        function showMessage(message, type) {
+            const messageEl = document.getElementById('message');
+            messageEl.textContent = message;
+            messageEl.className = `message show ${type}`;
+
+            setTimeout(() => {
+                messageEl.classList.remove('show');
+            }, 3000);
+        }
+
+        // ==================== API CALLS ====================
+        async function apiCall(endpoint, method = 'GET', data = null) {
+            try {
+                const options = {
+                    method: method,
+                    headers: {
+                        'Content-Type': 'application/json'
+                    }
+                };
+
+                if (data) {
+                    options.body = JSON.stringify(data);
+                }
+
+                const response = await fetch(API_BASE + endpoint, options);
+                const result = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(result.message || 'API Error');
+                }
+
+                return result;
+            } catch (error) {
+                console.error('API Error:', error);
+                showMessage('❌ ' + error.message, 'error');
+                throw error;
+            }
+        }
+
+        // ==================== STUDENTS ====================
+        async function handleAddStudent(e) {
+            e.preventDefault();
+
+            const student = {
+                firstName: document.getElementById('firstName').value,
+                lastName: document.getElementById('lastName').value,
+                email: document.getElementById('studentEmail').value,
+                class: document.getElementById('studentClass').value
+            };
+
+            try {
+                await apiCall('students.php', 'POST', student);
+                showMessage('✅ Student added successfully!', 'success');
+                document.getElementById('studentForm').reset();
+                loadStudents();
+                loadStudentSelects();
+            } catch (error) {
+                // Error already shown
+            }
+        }
+
+        async function loadStudents() {
+            try {
+                const result = await apiCall('students.php', 'GET');
+                refreshStudentTable(result.data);
+            } catch (error) {
+                // Error already shown
+            }
+        }
+
+        async function deleteStudent(studentId) {
+            if (confirm('Are you sure? All marks will also be deleted.')) {
+                try {
+                    await apiCall(`students.php?id=${studentId}`, 'DELETE');
+                    showMessage('✅ Student deleted!', 'success');
+                    loadStudents();
+                    loadStudentSelects();
+                    loadDashboard();
+                } catch (error) {
+                    // Error already shown
+                }
+            }
+        }
+
+        function refreshStudentTable(students) {
+            const tbody = document.getElementById('studentsTableBody');
+            tbody.innerHTML = '';
+
+            if (students.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="5" class="table-empty">No students added yet</td></tr>';
+                return;
+            }
+
+            students.forEach(student => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td><strong>${student.firstName} ${student.lastName}</strong></td>
+                    <td>${student.email}</td>
+                    <td><span class="badge-gold">${student.class}</span></td>
+                    <td><span class="badge-info">${student.marks_count}</span></td>
+                    <td>
+                        <button class="btn btn-small btn-danger" onclick="deleteStudent(${student.id})">🗑️</button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        // ==================== MODULES ====================
+        async function handleAddModule(e) {
+            e.preventDefault();
+
+            const module = {
+                name: document.getElementById('moduleName').value,
+                code: document.getElementById('moduleCode').value,
+                description: document.getElementById('moduleDescription').value
+            };
+
+            try {
+                await apiCall('modules.php', 'POST', module);
+                showMessage('✅ Module added successfully!', 'success');
+                document.getElementById('moduleForm').reset();
+                loadModules();
+                loadModuleSelects();
+            } catch (error) {
+                // Error already shown
+            }
+        }
+
+        async function loadModules() {
+            try {
+                const result = await apiCall('modules.php', 'GET');
+                refreshModuleTable(result.data);
+            } catch (error) {
+                // Error already shown
+            }
+        }
+
+        async function deleteModule(moduleId) {
+            if (confirm('Are you sure? All marks for this module will also be deleted.')) {
+                try {
+                    await apiCall(`modules.php?id=${moduleId}`, 'DELETE');
+                    showMessage('✅ Module deleted!', 'success');
+                    loadModules();
+                    loadModuleSelects();
+                    loadDashboard();
+                } catch (error) {
+                    // Error already shown
+                }
+            }
+        }
+
+        function refreshModuleTable(modules) {
+            const tbody = document.getElementById('modulesTableBody');
+            tbody.innerHTML = '';
+
+            if (modules.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="5" class="table-empty">No modules added yet</td></tr>';
+                return;
+            }
+
+            modules.forEach(module => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td><strong>${module.name}</strong></td>
+                    <td><span class="badge-gold">${module.code}</span></td>
+                    <td>${module.description || '-'}</td>
+                    <td><span class="badge-info">${module.marks_count}</span></td>
+                    <td>
+                        <button class="btn btn-small btn-danger" onclick="deleteModule(${module.id})">🗑️</button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        // ==================== MARKS ====================
+        async function handleAddMarks(e) {
+            e.preventDefault();
+
+            const mark = {
+                student_id: parseInt(document.getElementById('studentSelect').value),
+                module_id: parseInt(document.getElementById('moduleSelect').value),
+                marks: parseFloat(document.getElementById('marksInput').value),
+                semester: document.getElementById('semesterSelect').value,
+                remarks: document.getElementById('remarksInput').value
+            };
+
+            if (!mark.student_id || !mark.module_id) {
+                showMessage('❌ Please select a student and module', 'error');
+                return;
+            }
+
+            try {
+                await apiCall('marks.php', 'POST', mark);
+                showMessage('✅ Marks saved successfully!', 'success');
+                document.getElementById('marksForm').reset();
+                loadMarks();
+                loadDashboard();
+            } catch (error) {
+                // Error already shown
+            }
+        }
+
+        async function loadMarks() {
+            try {
+                const result = await apiCall('marks.php', 'GET');
+                refreshMarkTable(result.data);
+            } catch (error) {
+                // Error already shown
+            }
+        }
+
+        async function deleteMarks(markId) {
+            if (confirm('Delete this mark?')) {
+                try {
+                    await apiCall(`marks.php?id=${markId}`, 'DELETE');
+                    showMessage('✅ Mark deleted!', 'success');
+                    loadMarks();
+                    loadDashboard();
+                } catch (error) {
+                    // Error already shown
+                }
+            }
+        }
+
+        function calculateGrade(marks) {
+            marks = parseFloat(marks);
+            if (marks >= 90) return 'A+';
+            if (marks >= 80) return 'A';
+            if (marks >= 70) return 'B';
+            if (marks >= 60) return 'C';
+            if (marks >= 50) return 'D';
+            return 'F';
+        }
+
+        function refreshMarkTable(marks) {
+            const tbody = document.getElementById('marksTableBody');
+            tbody.innerHTML = '';
+
+            if (marks.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="7" class="table-empty">No marks entered yet</td></tr>';
+                return;
+            }
+
+            marks.forEach(mark => {
+                const grade = calculateGrade(mark.marks);
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${mark.student_name}</td>
+                    <td>${mark.module_code}</td>
+                    <td><strong>${mark.marks}/100</strong></td>
+                    <td><div class="grade grade-${grade.toLowerCase()}">${grade}</div></td>
+                    <td>Sem ${mark.semester}</td>
+                    <td>${mark.remarks || '-'}</td>
+                    <td>
+                        <button class="btn btn-small btn-danger" onclick="deleteMarks(${mark.id})">🗑️</button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        // ==================== SELECTS ====================
+        async function loadStudentSelects() {
+            try {
+                const result = await apiCall('students.php', 'GET');
+                const students = result.data;
+
+                let html = '<option value="">Choose a student...</option>';
+                students.forEach(s => {
+                    html += `<option value="${s.id}">${s.firstName} ${s.lastName}</option>`;
+                });
+
+                document.getElementById('studentSelect').innerHTML = html;
+            } catch (error) {
+                // Error already shown
+            }
+        }
+
+        async function loadModuleSelects() {
+            try {
+                const result = await apiCall('modules.php', 'GET');
+                const modules = result.data;
+
+                let html = '<option value="">Choose a module...</option>';
+                modules.forEach(m => {
+                    html += `<option value="${m.id}">${m.code} - ${m.name}</option>`;
+                });
+
+                document.getElementById('moduleSelect').innerHTML = html;
+            } catch (error) {
+                // Error already shown
+            }
+        }
+
+        // ==================== DASHBOARD ====================
+        async function loadDashboard() {
+            try {
+                const result = await apiCall('dashboard.php', 'GET');
+                const data = result.data;
+
+                document.getElementById('totalStudents').textContent = data.total_students;
+                document.getElementById('totalModules').textContent = data.total_modules;
+                document.getElementById('totalMarks').textContent = data.total_marks;
+                document.getElementById('averageMarks').textContent = (data.average_marks || 0) + '%';
+            } catch (error) {
+                // Error already shown
+            }
+        }
+
+        // ==================== INITIALIZATION ====================
+        document.addEventListener('DOMContentLoaded', () => {
+            loadDashboard();
+            loadStudents();
+            loadModules();
+            loadMarks();
+            loadStudentSelects();
+            loadModuleSelects();
+        });
+    </script>
+</body>
+</html>
